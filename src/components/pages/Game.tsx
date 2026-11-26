@@ -1,5 +1,9 @@
+import {Header} from "../simple/Header.tsx";
+
 export function Game() {
     return (
-        <div>Game Page</div>
+        <div className="max-w-6xl mx-auto">
+            <Header/>
+        </div>
     )
 }
