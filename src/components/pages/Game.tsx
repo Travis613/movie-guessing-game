@@ -3,6 +3,7 @@ import {GuessesUsedStatCard} from "../simple/GuessesUsedStatCard.tsx";
 import {AmountRightStatCard} from "../simple/AmountRightStatCard.tsx";
 import {AmountWrongStatCard} from "../simple/AmountWrongStatCard.tsx";
 import {HintCard} from "../simple/HintCard.tsx";
+import {GuessInput} from "../simple/GuessInput.tsx";
 
 export function Game() {
     return (
@@ -14,6 +15,7 @@ export function Game() {
                 <AmountWrongStatCard/>
             </div>
             <HintCard/>
+            <GuessInput/>
         </div>
     )
 }
