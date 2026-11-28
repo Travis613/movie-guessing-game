@@ -1,11 +1,17 @@
 import {Header} from "../simple/Header.tsx";
-import {StatCardGroup} from "../simple/StatCardGroup.tsx";
+import {GuessesUsedStatCard} from "../simple/GuessesUsedStatCard.tsx";
+import {AmountRightStatCard} from "../simple/AmountRightStatCard.tsx";
+import {AmountWrongStatCard} from "../simple/AmountWrongStatCard.tsx";
 
 export function Game() {
     return (
         <div className="max-w-6xl mx-auto">
             <Header/>
-            <StatCardGroup/>
+            <div className="flex align-items justify-center gap-5">
+                <GuessesUsedStatCard/>
+                <AmountRightStatCard/>
+                <AmountWrongStatCard/>
+            </div>
         </div>
     )
 }
