@@ -4,8 +4,17 @@ import {AmountRightStatCard} from "../simple/AmountRightStatCard.tsx";
 import {AmountWrongStatCard} from "../simple/AmountWrongStatCard.tsx";
 import {HintCard} from "../simple/HintCard.tsx";
 import {GuessInput} from "../simple/GuessInput.tsx";
+import {getMovies} from "../../services/movieServices.ts";
+import {useEffect, useState} from "react";
 
 export function Game() {
+    const [movie, setMovie] = useState();
+
+    useEffect(()=>{
+        getMovies().then((value) => setMovie(value));
+    }, [])
+
+    console.log(movie)
     return (
         <div className="max-w-6xl mx-auto">
             <Header/>

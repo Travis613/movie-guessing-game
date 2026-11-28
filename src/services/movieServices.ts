@@ -10,7 +10,15 @@ export async function getMovies() {
         if(!response.ok){
             return "Could not find fetch a movie";
         }else{
-            return await response.json();
+            const movie = await response.json();
+            return {
+                plot: movie.Plot,
+                title: movie.Title,
+                actors: movie.Actors,
+                director: movie.Director,
+                genre: movie.Genre,
+                awards: movie.Awards,
+            }
         }
     }catch(error){
         console.error(error);
