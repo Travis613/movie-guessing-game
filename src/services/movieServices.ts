@@ -1,4 +1,5 @@
 import {imdbMovieIds} from "../movies.ts";
+import type {MovieType} from "../movieType.ts";
 
 function pickARandomMovie(){
     return imdbMovieIds[Math.floor(Math.random() * imdbMovieIds.length)];
@@ -8,7 +9,7 @@ export async function getMovies() {
     try{
         const response = await fetch(`http://www.omdbapi.com/?i=${pickARandomMovie()}&apikey=2011831`);
         if(!response.ok){
-            return "Could not find fetch a movie";
+            return "Could not fetch a movie";
         }else{
             const movie = await response.json();
             return {
@@ -18,7 +19,7 @@ export async function getMovies() {
                 director: movie.Director,
                 genre: movie.Genre,
                 awards: movie.Awards,
-            }
+            } as MovieType
         }
     }catch(error){
         console.error(error);
