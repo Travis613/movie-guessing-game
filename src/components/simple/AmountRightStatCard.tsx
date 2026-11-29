@@ -8,7 +8,7 @@ export function AmountRightStatCard(){
                     <p>Amount Right</p>
                 </div>
                 <div className="text-green-700 text-3xl font-bold flex justify-center">
-                    8
+                    0
                 </div>
                 <span className="text-sm text-slate-500 flex justify-center">
                     Solved Movies

@@ -8,7 +8,7 @@ export function AmountWrongStatCard(){
                 <p>Amount Wrong</p>
             </div>
             <div className="flex  text-3xl font-bold justify-center text-red-700">
-                2
+                0
             </div>
             <div className="text-sm text-slate-500 flex justify-center">
                 Missed Movies
