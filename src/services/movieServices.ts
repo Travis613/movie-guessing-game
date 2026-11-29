@@ -5,11 +5,11 @@ function pickARandomMovie(){
     return imdbMovieIds[Math.floor(Math.random() * imdbMovieIds.length)];
 }
 
-export async function getMovies() {
+export async function getMovies():Promise<MovieType | undefined> {
     try{
         const response = await fetch(`http://www.omdbapi.com/?i=${pickARandomMovie()}&apikey=2011831`);
         if(!response.ok){
-            return "Could not fetch a movie";
+            return {} as MovieType;
         }else{
             const movie = await response.json();
             return {

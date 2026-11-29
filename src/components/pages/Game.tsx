@@ -9,13 +9,11 @@ import {useEffect, useState} from "react";
 import type {MovieType} from "../../movieType.ts";
 
 export function Game() {
-    const [movie, setMovie] = useState<MovieType | string>();
+    const [movie, setMovie] = useState<MovieType>();
 
     useEffect(()=>{
         getMovies().then((value) => setMovie(value));
     }, [])
-
-    console.log(movie);
 
     return (
         <div className="max-w-6xl mx-auto">
@@ -25,7 +23,7 @@ export function Game() {
                 <AmountRightStatCard/>
                 <AmountWrongStatCard/>
             </div>
-            <HintCard/>
+            <HintCard hint={movie?.plot ?? "No hint to display"}/>
             <GuessInput/>
         </div>
     )

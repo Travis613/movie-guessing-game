@@ -1,6 +1,10 @@
 import {FileText, HelpCircle} from "lucide-react";
 
-export function HintCard(){
+interface HintCardProps {
+    hint: string,
+}
+
+export function HintCard({hint}: HintCardProps) {
     return (
         <div className="flex justify-center mt-3">
             <div className="w-8/12 border-2 pb-8 px-8 pt-10 border-gray-200 rounded-3xl bg-white">
@@ -23,7 +27,7 @@ export function HintCard(){
                         </p>
                     </div>
                     <p>
-                        "A skilled thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O."
+                        {hint}
                     </p>
                 </div>
             </div>
