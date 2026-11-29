@@ -10,12 +10,13 @@ interface GameProps {
 
 export function Game({movie}: GameProps){
     const [guesses, setGuesses] = useState(0);
-
+    const [input, setInput] = useState("");
+    console.log(input)
     return (
         <div>
             <StatCardGroup guesses={guesses}/>
             <HintCard hint={movie?.plot ?? "No hint to display"}/>
-            <GuessInput onSetGuesses={() => setGuesses(guesses + 1)}/>
+            <GuessInput onSetGuesses={() => setGuesses(guesses + 1)} input={input} onSetInput={setInput}/>
         </div>
     )
 }
