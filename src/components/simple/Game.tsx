@@ -6,12 +6,13 @@ import { StatCardGroup } from "./StatCardGroup.tsx";
 
 interface GameProps {
   movie: MovieType;
+  guesses: number;
+  onSetGuesses: (guesses: number) => void;
 }
 
-export function Game({ movie }: GameProps) {
-  const [guesses, setGuesses] = useState(0);
+export function Game({ movie, guesses, onSetGuesses }: GameProps) {
   const [input, setInput] = useState("");
-  console.log(input);
+
   return (
     <div>
       <StatCardGroup guesses={guesses} />
@@ -20,7 +21,7 @@ export function Game({ movie }: GameProps) {
         guesses={guesses}
       />
       <GuessInput
-        onSetGuesses={() => setGuesses(guesses + 1)}
+        onSetGuesses={() => onSetGuesses(guesses + 1)}
         input={input}
         onSetInput={setInput}
       />

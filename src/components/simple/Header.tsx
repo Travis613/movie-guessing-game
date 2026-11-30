@@ -1,7 +1,13 @@
 import { Clapperboard } from "lucide-react";
 import { NewMovieBtn } from "./NewMovieBtn.tsx";
+import type { MovieType } from "../../movieType.ts";
 
-export function Header() {
+interface HeaderProps {
+  onSetMovie: (movie: MovieType | undefined) => void;
+  onSetGuesses: (guesses: number) => void;
+}
+
+export function Header({ onSetMovie, onSetGuesses }: HeaderProps) {
   return (
     <header className="flex flex-col  my-4 gap-7">
       <div className="flex justify-between">
@@ -11,7 +17,7 @@ export function Header() {
           </div>
           <h1 className="text-2xl font-bold font-sans">Movie Guessing Game</h1>
         </div>
-        <NewMovieBtn />
+        <NewMovieBtn onSetMovie={onSetMovie} onSetGuesses={onSetGuesses} />
       </div>
       <hr className="text-gray-200" />
     </header>

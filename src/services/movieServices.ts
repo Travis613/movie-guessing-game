@@ -1,7 +1,7 @@
 import { imdbMovieIds } from "../movies.ts";
 import type { MovieType } from "../movieType.ts";
 
-function pickARandomMovie() {
+export function pickARandomMovie() {
   return imdbMovieIds[Math.floor(Math.random() * imdbMovieIds.length)];
 }
 
