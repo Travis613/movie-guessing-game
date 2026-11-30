@@ -16,7 +16,12 @@ export function GamePage() {
     <div className="max-w-6xl mx-auto">
       <Header onSetMovie={setMovie} onSetGuesses={setGuesses} />
       {movie ? (
-        <Game movie={movie} guesses={guesses} onSetGuesses={setGuesses} />
+        <Game
+          movie={movie}
+          guesses={guesses}
+          onSetGuesses={setGuesses}
+          onSetMovie={setMovie}
+        />
       ) : (
         <p>Game Loading...</p>
       )}

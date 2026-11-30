@@ -1,15 +1,24 @@
 import { Delete, Send } from "lucide-react";
+import { checkGuess } from "../../utils/movieUtils.ts";
+import type { MovieType } from "../../movieType.ts";
+import { getMovies } from "../../services/movieServices.ts";
 
 interface GuessInputProps {
-  onSetGuesses: () => void;
+  guesses: number;
+  onSetGuesses: (guesses: number) => void;
   input: string;
   onSetInput: (newInput: string) => void;
+  movieTitle: string;
+  onSetMovie: (movie: MovieType | undefined) => void;
 }
 
 export function GuessInput({
+  guesses,
   onSetGuesses,
   input,
   onSetInput,
+  movieTitle,
+  onSetMovie,
 }: GuessInputProps) {
   return (
     <div className="flex justify-center items-center gap-4 mt-2">
@@ -29,7 +38,17 @@ export function GuessInput({
         Clear
       </button>
       <button
-        onClick={() => onSetGuesses()}
+        onClick={() => {
+          const isAnswerCorrect = checkGuess(movieTitle, input);
+
+          if (isAnswerCorrect) {
+            onSetGuesses(0);
+            onSetInput("");
+            getMovies().then((value) => onSetMovie(value));
+          } else {
+            onSetGuesses(guesses + 1);
+          }
+        }}
         className="p-4 rounded-2xl text-white flex items-center gap-1 bg-amber-400 border border-gray-200 hover:bg-amber-500 text-sm font-medium"
       >
         Guess

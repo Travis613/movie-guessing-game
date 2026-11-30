@@ -1,9 +1,5 @@
-import { imdbMovieIds } from "../movies.ts";
 import type { MovieType } from "../movieType.ts";
-
-export function pickARandomMovie() {
-  return imdbMovieIds[Math.floor(Math.random() * imdbMovieIds.length)];
-}
+import { pickARandomMovie } from "../utils/movieUtils.ts";
 
 export async function getMovies(): Promise<MovieType | undefined> {
   try {
