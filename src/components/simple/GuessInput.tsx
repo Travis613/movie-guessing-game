@@ -12,7 +12,7 @@ export function GuessInput({
   onSetInput,
 }: GuessInputProps) {
   return (
-    <div className="flex justify-center items-center gap-4 mt-30">
+    <div className="flex justify-center items-center gap-4 mt-2">
       <input
         value={input}
         onChange={(e) => onSetInput(e.target.value)}

@@ -15,12 +15,8 @@ export async function getMovies(): Promise<MovieType | undefined> {
     } else {
       const movie = await response.json();
       return {
-        plot: movie.Plot,
         title: movie.Title,
-        actors: movie.Actors,
-        director: movie.Director,
-        genre: movie.Genre,
-        awards: movie.Awards,
+        poster: movie.Poster,
       } as MovieType;
     }
   } catch (error) {

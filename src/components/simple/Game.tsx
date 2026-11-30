@@ -15,7 +15,10 @@ export function Game({ movie }: GameProps) {
   return (
     <div>
       <StatCardGroup guesses={guesses} />
-      <HintCard hint={movie?.plot ?? "No hint to display"} />
+      <HintCard
+        hint={movie?.poster ?? "No poster to display"}
+        guesses={guesses}
+      />
       <GuessInput
         onSetGuesses={() => setGuesses(guesses + 1)}
         input={input}
