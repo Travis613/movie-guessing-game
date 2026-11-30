@@ -13,8 +13,8 @@ export function HintCard({ hint, guesses }: HintCardProps) {
             alt="movie poster"
             style={
               guesses < 5
-                ? { filter: `blur(${100 / 10 - guesses}px)` }
-                : { filter: "blur(5px)" }
+                ? { filter: `blur(${Math.max(0, 20 - guesses * 4)}px)` }
+                : { filter: "blur(0px)" }
             }
             src={hint}
             className="w-60 aspect-2/3 object-cover rounded-md"

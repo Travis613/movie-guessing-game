@@ -48,6 +48,12 @@ export function GuessInput({
           } else {
             onSetGuesses(guesses + 1);
           }
+
+          if (guesses === 5) {
+            onSetGuesses(0);
+            onSetInput("");
+            getMovies().then((value) => onSetMovie(value));
+          }
         }}
         className="p-4 rounded-2xl text-white flex items-center gap-1 bg-amber-400 border border-gray-200 hover:bg-amber-500 text-sm font-medium"
       >

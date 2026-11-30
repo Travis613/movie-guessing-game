@@ -5,8 +5,8 @@ export function pickARandomMovie() {
 }
 
 export function checkGuess(title: string, guess: string) {
-  guess = guess.toLowerCase();
-  title = title.toLowerCase();
+  guess = guess.toLowerCase().trim().replaceAll(" ", "");
+  title = title.toLowerCase().trim().replaceAll(" ", "");
 
   return guess === title;
 }
