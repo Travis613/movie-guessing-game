@@ -15,7 +15,9 @@ export function Header({ onSetMovie, onSetGuesses }: HeaderProps) {
           <div className="rounded-lg bg-amber-400 p-1">
             <Clapperboard className="text-white" />
           </div>
-          <h1 className="text-2xl font-bold font-sans">Movie Guessing Game</h1>
+          <h1 className="text-lg sm:text-2xl font-bold font-sans">
+            Movie Guessing Game
+          </h1>
         </div>
         <NewMovieBtn onSetMovie={onSetMovie} onSetGuesses={onSetGuesses} />
       </div>

@@ -2,7 +2,6 @@ import { HintCard } from "./HintCard.tsx";
 import { GuessInput } from "./GuessInput.tsx";
 import type { MovieType } from "../../movieType.ts";
 import { useState } from "react";
-import { GuessesUsedStatCard } from "./GuessesUsedStatCard.tsx";
 
 interface GameProps {
   movie: MovieType;
@@ -16,9 +15,6 @@ export function Game({ movie, guesses, onSetGuesses, onSetMovie }: GameProps) {
 
   return (
     <div>
-      <div className="flex justify-center">
-        <GuessesUsedStatCard guesses={guesses} />
-      </div>
       <HintCard
         hint={movie?.poster ?? "No poster to display"}
         guesses={guesses}

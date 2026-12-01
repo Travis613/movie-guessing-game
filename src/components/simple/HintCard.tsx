@@ -6,8 +6,7 @@ interface HintCardProps {
 export function HintCard({ hint, guesses }: HintCardProps) {
   return (
     <div className="flex justify-center mt-3">
-      <div className="w-fit border-2 pb-8 px-8 pt-10 border-gray-200 rounded-3xl bg-white">
-        <div className="flex items-center gap-2"></div>
+      <div className="w-fit border-2 p-4 sm:p-8 border-gray-200 rounded-3xl bg-white">
         <div className="border border-amber-400 bg-amber-50 p-3 rounded-xl">
           <img
             alt="movie poster"
