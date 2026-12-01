@@ -16,7 +16,7 @@ export function HintCard({ hint, guesses }: HintCardProps) {
                 : { filter: "blur(0px)" }
             }
             src={hint}
-            className="w-60 aspect-2/3 object-cover rounded-md"
+            className="w-60 md:w-80 aspect-2/3 object-cover rounded-md"
           />
         </div>
       </div>
