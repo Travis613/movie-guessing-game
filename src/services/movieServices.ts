@@ -4,7 +4,7 @@ import { pickARandomMovie } from "../utils/movieUtils.ts";
 export async function getMovies(): Promise<MovieType | undefined> {
   try {
     const response = await fetch(
-      `http://www.omdbapi.com/?i=${pickARandomMovie()}&apikey=2011831`,
+      `https://www.omdbapi.com/?i=${pickARandomMovie()}&apikey=2011831`,
     );
     if (!response.ok) {
       return {} as MovieType;
